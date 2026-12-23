@@ -6,40 +6,40 @@ int main(void)
 {
     setlocale(LC_ALL, "");
 
-    int height;
-    char symbol;
+    int h;
+    char ch;
 
     printf("Введите высоту треугольника: ");
-    if (scanf("%d", &height) != 1 || height < 1)
+    if (scanf("%d", &h) != 1 || h < 1)
     {
         printf("Высота должна быть положительным целым числом.\n");
         return 1;
     }
 
     printf("Введите символ заполнения: ");
-    if (scanf(" %c", &symbol) != 1)
+    if (scanf(" %c", &ch) != 1)
     {
         return 1;
     }
 
-    int indent = height - 1;
-    long long width = 1;
+    int k = h - 1;
+    long long w = 1;
 
-    while (indent >= 0)
+    while (k >= 0)
     {
-        for (int space = 0; space < indent; space++)
+        for (int i = 0; i < k; i++)
         {
             putchar(' ');
         }
 
-        for (long long position = 0; position < width; position++)
+        for (long long j = 0; j < w; j++)
         {
-            putchar(symbol);
+            putchar(ch);
         }
 
         putchar('\n');
-        indent--;
-        width += 2;
+        k--;
+        w += 2;
     }
 
     return 0;
