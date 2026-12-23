@@ -6,56 +6,41 @@ int main(void)
 {
     setlocale(LC_ALL, "");
 
-    char ch;
-    int h;
-    int cont;
-    int i, j;
+    int height;
+    char symbol;
 
-    do
+    printf("Введите высоту треугольника: ");
+    if (scanf("%d", &height) != 1 || height < 1)
     {
-        printf("Введите символ для построения фигуры:\n");
-        if (scanf(" %c", &ch) != 1)
+        printf("Высота должна быть положительным целым числом.\n");
+        return 1;
+    }
+
+    printf("Введите символ заполнения: ");
+    if (scanf(" %c", &symbol) != 1)
+    {
+        return 1;
+    }
+
+    int indent = height - 1;
+    long long width = 1;
+
+    while (indent >= 0)
+    {
+        for (int space = 0; space < indent; space++)
         {
-            return 0;
+            putchar(' ');
         }
 
-        printf("Введите высоту треугольника h:\n");
-        if (scanf("%d", &h) != 1)
+        for (long long position = 0; position < width; position++)
         {
-            printf("Ошибка: введите целое число.\n");
-            return 1;
+            putchar(symbol);
         }
 
-        if (h <= 0)
-        {
-            printf("Ошибка: высота треугольника должна быть больше нуля.\n");
-        }
-        else
-        {
-            printf("Заполненный равнобедренный треугольник:\n");
-            for (i = 0; i < h; i++)
-            {
-                for (j = 0; j < h + i; j++)
-                {
-                    if (j < h - 1 - i)
-                    {
-                        printf(" ");
-                    }
-                    else
-                    {
-                        printf("%c", ch);
-                    }
-                }
-                printf("\n");
-            }
-        }
-
-        printf("Продолжить? (любое целое число — да, 0 — нет)\n");
-        if (scanf("%d", &cont) != 1)
-        {
-            return 0;
-        }
-    } while (cont != 0);
+        putchar('\n');
+        indent--;
+        width += 2;
+    }
 
     return 0;
 }
